@@ -1,24 +1,23 @@
 name: Deploy HazzazStore
 on:
   push:
-      branches: [main]
-        workflow_dispatch:
-        permissions:
-          contents: read
-            pages: write
-        id-token: write
-        jobs:
-    publish:
-        environment: github-pages
-            runs-on: ubuntu-latest
-            steps:
-              - uses: actions/checkout@v6
-                      - name: Unpack HazzazStore
-                        run: |
-                          mkdir site
-                                    unzip "HazzazStore-v13.1-Internal-1405-Upload-Ready.zip" -d site
-                                - uses: actions/upload-pages-artifact@v4
-                                  with:
-                                    path: site
-                                - uses: actions/deploy-pages@v4
-                          
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Unpack HazzazStore
+        run: |
+          mkdir site
+          unzip "HazzazStore-v13.1-Internal-1405-Upload-Ready.zip" -d site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
